@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-
+import { X } from "lucide-react";
 const App = () => {
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
@@ -8,8 +8,15 @@ const App = () => {
   const submitHandler = (e) => {
     e.preventDefault();
     setTask([...task, { title, details }]);
+    setTask(copyTask);
+    console.log(task);
     setTitle("");
     setDetails("");
+  };
+  const deleteNote = (idx) => {
+    const copyTask = [...task];
+    copyTask.splice(idx, 1);
+    setTask(copyTask);
   };
 
   return (
@@ -40,27 +47,38 @@ const App = () => {
         </div>
       </form>
 
-      <div className="lg:w-1/2 p-6 border-1/2">
+      <div className="lg:w-1/2 p-6 lg:border-1/2  ">
         <h1 className="text-xl font-bold text-white mb-4">Yours Notes</h1>
-        <div className="flex flex-wrap gap-5 justify-start items-start overflow-auto h-[80vh]">
+        <div className="flex flex-wrap gap-5 justify-start items-start overflow-auto h-[90%]">
           {task.map(function (elem, idx) {
             return (
               <div
                 key={idx}
-                className="h-44 w-40 rounded-xl text-black p-4 bg-white bg-cover bg-center flex flex-col justify-between relative shadow-lg"
-                style={{ backgroundImage: "url('https://gstatic.com')" }}
+                className=" h-44 w-40 rounded-xl text-black p-4 bg-white bg-cover bg-center flex flex-col items-start justify-between relative shadow-lg"
+                style={{
+                  backgroundImage:
+                    "url('https://png.pngtree.com/png-vector/20221128/ourmid/pngtree-cream-sticky-notes-paper-illustration-with-clip-white-transparent-background-png-image_6484210.png')",
+                }}
               >
-                <div className="pt-2">
-                  {/* FIX: added ?. to prevent crash */}
-                  <h3 className="leading-tight text-xl font-bold ">
-                    {" "}
-                    {elem?.title}{" "}
-                  </h3>
-                  <p className="mt-1 leading-tight text-sm font-medium text-gray-700">
-                    {" "}
-                    {elem?.details}{" "}
-                  </p>
-                </div>
+                <h2 className="absolute top-right -5 bg-red-500  text-xs rounded-full  ">
+                  {" "}
+                  X
+                </h2>
+                <h3 className="leading-tight text-xl font-bold p-1 2xl ">
+                  {" "}
+                  {elem?.title}{" "}
+                </h3>
+                <p className="mt-1 leading-tight text-sm font-medium text-gray-700">
+                  {elem?.details}
+                </p>
+                <button
+                  onClick={() => {
+                    deleteNote(idx);
+                  }}
+                  className="w-full bg-red-500 text-xs  text-white rounded font-bold cursor-pointer active:scale-95 mb-0 py-1 "
+                >
+                  Delete
+                </button>
               </div>
             );
           })}
